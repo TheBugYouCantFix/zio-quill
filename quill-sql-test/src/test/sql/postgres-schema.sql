@@ -174,3 +174,9 @@ CREATE TABLE Contact_Snake(
     address_fk int,
     extra_info VARCHAR(255)
 )
+
+CREATE TABLE Test_Entity_Snake_Case(
+    str_val VARCHAR(255) NOT NULL,
+    int_val INTEGER PRIMARY KEY NOT NULL,   
+    opt_int_val INTEGER
+)

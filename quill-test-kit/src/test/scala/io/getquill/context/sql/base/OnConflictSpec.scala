@@ -65,4 +65,21 @@ trait OnConflictSpec extends Spec {
     }
   }
 
+  object onConflictUpdateSnakeCase extends onConflictUpdate(5) {
+    val e1SnakeCase = TestEntitySnakeCase("str1", 1, None)
+    val e2SnakeCase = TestEntitySnakeCase("str2", 3, None)
+    val res1SnakeCase = TestEntitySnakeCase("str2", 2, None)
+    
+    def testQuery1(e: TestEntitySnakeCase) = quote {
+      qr5SnakeCase
+        .insertValue(lift(e1SnakeCase))
+    } 
+
+    def testQuery2(e: TestEntitySnakeCase) = quote {
+      qr5SnakeCase
+        .insertValue(lift(e2SnakeCase))
+        .onConflictUpdate((t, e) => t.strVal -> e.strVal, (t, _) => t.intVal -> (t.intVal + 1))
+    } 
+
+  }
 }

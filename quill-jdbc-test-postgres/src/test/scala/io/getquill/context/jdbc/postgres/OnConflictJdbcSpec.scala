@@ -1,6 +1,7 @@
 package io.getquill.context.jdbc.postgres
 
 import io.getquill.context.sql.base.OnConflictSpec
+import io.getquill.context.sql.testContextSnake
 
 class OnConflictJdbcSpec extends OnConflictSpec {
   val ctx = testContext
@@ -49,5 +50,12 @@ class OnConflictJdbcSpec extends OnConflictSpec {
     val e1Rename = TestEntityRename("r1", 4, 0, None)
 
     ctx.run(testQuery(e1Rename)) mustEqual 1
+  }
+
+  "ON CONFLICT DO UPDATE snake_case" in {
+    import onConflictUpdateSnakeCase._
+    testContextSnake.run(testQuery1(e1SnakeCase)) mustEqual e1SnakeCase 
+    testContextSnake.run(testQuery2(e2SnakeCase)) mustEqual res1SnakeCase
+
   }
 }

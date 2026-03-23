@@ -32,6 +32,7 @@ trait TestEntities {
   case class EmbSingle(i: Long)
   case class TestEntity4Emb(emb: EmbSingle)
   case class TestEntityRegular(s: String, i: Long)
+  case class TestEntitySnakeCase(strVal: String, intVal: Int, optIntVal: Option[Int])
 
   private val QV  = Quat.Value
   private val QBV = Quat.BooleanValue
@@ -70,5 +71,8 @@ trait TestEntities {
     for {
       a <- query[TestEntity]
     } yield TestEntityRegular(a.s, a.l)
+  }
+  val qr5SnakeCase = quote {
+    query[TestEntitySnakeCase]
   }
 }
